@@ -1,0 +1,88 @@
+
+# PHP File Permissions — Understanding `chmod()`
+
+In PHP, there are **three main types of file permissions**:
+
+1. **Read (`r`)** — Allows someone to open and read a file.
+2. **Write (`w`)** — Allows someone to modify or overwrite a file.
+3. **Execute (`x`)** — Allows someone to execute a file as a program, where supported.
+
+Understanding how the PHP `chmod()` function works is valuable because it allows us to change file permissions.
+
+## 1. Each permission has a numerical value
+
+| Permission | Value |
+|---|---|
+| Read | 4 |
+| Write | 2 |
+| Execute | 1 |
+
+We add these numbers together to give someone a combination of permissions.
+
+For example:
+
+- **4** = Read only
+- **6** = Read + Write (4 + 2)
+- **5** = Read + Execute (4 + 1)
+- **7** = Read + Write + Execute (4 + 2 + 1)
+
+## 2. Understanding the `chmod()` function
+
+In PHP, we can write:
+
+```php
+chmod("data.txt", 0644);
+```
+
+The number `0644` controls who can read, write or execute the file.
+
+Let's break it down:
+
+- **0** — Indicates that the number is written in octal notation.
+- **6** — Permissions for the file owner.
+- **4** — Permissions for the group.
+- **4** — Permissions for everyone else.
+
+## 3. What does `0644` mean?
+
+| User category | Number | Permissions |
+|---|---|---|
+| Owner | 6 | Read + Write |
+| Group | 4 | Read only |
+| Others | 4 | Read only |
+
+So when we write:
+
+```php
+chmod("data.txt", 0644);
+```
+
+We are telling the system:
+
+**"Allow the owner to read and write this file, while everyone else can only read it."**
+
+## 4. Another example: `0755`
+
+```php
+chmod("script.sh", 0755);
+```
+
+This means:
+
+- **Owner (7):** Read + Write + Execute
+- **Group (5):** Read + Execute
+- **Others (5):** Read + Execute
+
+## Important things to remember
+
+- `chmod()` is used to change file permissions.
+- Permissions have numerical values: Read = 4, Write = 2, Execute = 1.
+- The three permission digits represent **Owner, Group and Others**, in that order.
+- The leading `0` in PHP indicates octal notation.
+- You combine permissions by adding their numerical values together.
+- File permissions depend on the operating system, and changing them may fail if you don't have sufficient permissions.
+
+**Remember: `0644` means the owner can read and write, while the group and others can only read.**
+
+
+
